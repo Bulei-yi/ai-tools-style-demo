@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件整理工具</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        ul {
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>文件整理工具</h1>
+        <p>请选择一个文件夹进行整理：</p>
+        <input type="file" webkitdirectory directory multiple id="folderInput">
+        <button onclick="sortFiles()">整理文件</button>
+        <h3>整理结果：</h3>
+        <ul id="resultList">
+        </ul>
+    </div>
+
+    <script>
+        function sortFiles() {
+            const input = document.getElementById('folderInput');
+            const files = input.files;
+            const resultList = document.getElementById('resultList');
+            resultList.innerHTML = '';
+
+            if (files.length === 0) {
+                alert('请选择一个文件夹！');
+                return;
+            }
+
+            // 分类规则
+            const categories = {
+                '图片': ['jpg', 'png', 'gif'],
+                '文档': ['docx', 'pdf', 'txt'],
+                '视频': ['mp4', 'avi'],
+                '压缩包': ['zip', 'rar'],
+                '其他': []
+            };
+
+            // 模拟分类结果
+            let sortedFiles = {};
+            for (let category in categories) {
+                sortedFiles[category] = [];
+            }
+
+            for (let file of files) {
+                let category = '其他';
+                for (let key in categories) {
+                    if (categories[key].some(ext => file.name.toLowerCase().endsWith(ext))) {
+                        category = key;
+                        break;
+                    }
+                }
+                sortedFiles[category].push(file.name);
+            }
+
+            // 显示结果
+            for (let category in sortedFiles) {
+                if (sortedFiles[category].length > 0) {
+                    const li = document.createElement('li');
+                    li.textContent = `${category}: ${sortedFiles[category].join(', ')}`;
+                    resultList.appendChild(li);
+                }
+            }
+
+            alert('文件已分类！仅显示模拟结果。');
+        }
+    </script>
+</body>
+</html>
