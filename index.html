@@ -1,19 +1,41 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Tools Demo</title>
-    <link href="styles.css" rel="stylesheet">
-    <script src="script.js" defer></script>
-</head>
-<body>
-    <header>
-        <h1>AI Tools</h1>
-        <nav>
-            <a href="celebrity_match.html">明星相似判断</a>
-            <a href="outfit_collection.html">穿搭图集合</a>
-        </nav>
-    </header>
-</body>
-</html>
+
+-+<!DOCTYPE html>
+-+<html lang="en">
+-+<head>
+-+    <meta charset="UTF-8">
+-+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-+    <title>明星穿搭推荐</title>
+-+    <link href="styles.css" rel="stylesheet">
+-+</head>
+-+<body>
+-+    <header>
+-+        <h1>明星穿搭推荐</h1>
+-+        <nav>
+-+            <a href="#upload">上传图片</a>
+-+            <a href="#recommendations">明星推荐</a>
+-+            <a href="#collections">我的收藏</a>
+-+        </nav>
+-+    </header>
+-+
+-+    <section id="upload">
+-+        <h2>上传图片</h2>
+-+        <input type="file" id="uploadButton" accept="image/*">
+-+        <button id="startMatch">开始匹配</button>
+-+        <div id="preview"></div>
+-+    </section>
+-+
+-+    <section id="recommendations">
+-+        <h2>明星推荐</h2>
+-+        <div id="recommendationList"></div>
+-+        <button id="nextStep">查看穿搭</button>
+-+    </section>
+-+
+-+    <section id="collections">
+-+        <h2>我的收藏</h2>
+-+        <div id="collectionList"></div>
+-+    </section>
+-+
+-+    <script src="script.js"></script>
+-+</body>
+-+</html>
+
